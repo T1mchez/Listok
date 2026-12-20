@@ -1,0 +1,274 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Листок — задачи</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f4f7f4;--card:white;--ink:#172e25;--mut:#61746b;--green:#10774e;--soft:#e2f5e9;--line:#dfe8e1;--red:#bd4233;margin:0;background:var(--bg);color:var(--ink);font:15px "Segoe UI",sans-serif}body.dark{color-scheme:dark;--bg:#0b100e;--card:#151e19;--ink:#effaf1;--mut:#a1b7aa;--green:#75dfa8;--soft:#203b30;--line:#293930;--red:#ff9281}
+header{background:var(--card);border-bottom:1px solid var(--line)}main,nav{max-width:980px;margin:auto;padding:0 20px}nav,.flex,.row,footer{display:flex;align-items:center;gap:12px}nav{height:74px}strong{font-size:22px;letter-spacing:-.7px}small,.mut{color:var(--mut);font-size:13px}.grow{flex:1;min-width:0}button,input{font:inherit;color:inherit;border:0;border-radius:10px;padding:10px 14px;background:transparent}button{cursor:pointer;font-weight:600}button:hover,.on,.icon{background:var(--soft);color:var(--green)}button:hover{filter:brightness(.93)}.primary,.primary:hover{color:white;background:#118153}.icon{padding:9px 13px;font-size:17px}
+section{margin:30px 0;background:#104937;border-radius:22px;padding:28px 32px;color:white;position:relative;overflow:hidden}section svg{position:absolute;right:0;bottom:0;height:100%;max-width:60%}section div{position:relative}section small{color:#c6ebd6}h1{font-size:31px;margin:6px 0 22px;letter-spacing:-1px}b{font-variant-numeric:tabular-nums}.metrics{display:flex;gap:36px}.metrics b{display:block;font-size:22px;margin-top:3px}
+.flex{flex-wrap:wrap;margin:20px 0;gap:5px}.tabs{display:flex;gap:3px;color:var(--mut)}article,dialog{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;color:inherit}article{padding:5px 20px}.row{padding:15px 0}.child{margin-left:34px;border-top:1px solid var(--line)}.check{border:2px solid #89ae98;border-radius:50%;width:22px;height:22px;padding:0;flex:none;color:var(--green)}.title{padding:0;text-align:left;overflow-wrap:anywhere;font-size:16px}.done{text-decoration:line-through;color:var(--mut)}.late{color:var(--red)}.meta{display:block;margin-top:5px;line-height:1.55}.clock{font-family:Consolas,monospace;text-align:right;font-size:14px}.clock small{display:block}footer{border-top:1px solid var(--line);padding:4px 0;color:var(--green)}footer button{font-size:13px;padding:9px 3px}.empty{text-align:center;padding:45px 10px}.empty h2{margin-bottom:5px}dialog{margin:auto;width:min(420px,95vw);padding:24px}dialog::backdrop{background:#041c1580}input{display:block;width:100%;border:1px solid var(--line);margin:7px 0 18px}form .flex{margin-bottom:0}#status{color:var(--green)}#msg{color:var(--red)}@media(max-width:680px){main,nav{padding:0 10px}section{padding:20px 15px;margin:15px 0}section svg{opacity:.42}.metrics{gap:16px}.metrics b{font-size:17px}.tabs button{padding:9px 7px;font-size:13px}.flex>.primary{flex:auto}.row{gap:7px;flex-wrap:wrap}.row .grow{min-width:65%}.clock{margin-left:auto}article{padding:4px 12px}.child{margin-left:18px}nav{gap:6px}strong{font-size:18px}}
+.row{position:relative;padding-right:36px}
+.actions{position:absolute;right:-6px;top:10px}
+.actions summary{list-style:none;cursor:pointer;text-align:center;width:36px;line-height:36px;font-size:21px;font-weight:bold;color:var(--mut);border-radius:10px}
+.actions summary::-webkit-details-marker{display:none}
+.actions[open] summary,.actions summary:hover{background:var(--soft);color:var(--green)}
+.actions div{position:absolute;right:0;top:39px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 24px #001c1224;z-index:5}
+.actions.up div{top:auto;bottom:39px}
+.actions button{display:block;width:100%;text-align:left;font-size:14px}
+.actions .late:hover{color:var(--red)}
+#views{margin:18px auto;display:flex;gap:6px;color:var(--mut)}
+section{margin-top:16px}
+#book:not([hidden]){display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+#pages{display:flex;flex-direction:column;gap:5px;max-height:70vh;overflow:auto}
+#pages button{text-align:left;overflow-wrap:anywhere;flex-shrink:0}
+#pages #addPage{color:var(--green);border:1px dashed var(--green);margin:2px 0 7px}
+#pages small{display:block;color:inherit;font-weight:400;margin-bottom:3px}
+#paper{padding:20px;min-width:0}
+#paper h2{margin:6px 0 16px;overflow-wrap:anywhere}
+#paper footer{padding-top:14px;flex-wrap:wrap}
+#paper footer button{padding:10px 14px}
+#noteText{width:100%;height:48vh;min-height:180px;resize:vertical;font:16px/30px "Segoe UI",sans-serif;color:inherit;border:0;outline-color:var(--green);padding:0 6px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}
+.preview{display:block;color:var(--green);font-size:13px;font-weight:400;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#saveNote:disabled{opacity:.55;cursor:default}
+@media(max-width:680px){#book:not([hidden]){display:block}#pages{max-height:160px;margin-bottom:12px}#pages button{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#paper{padding:14px}}
+</style>
+<header><nav><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#128553"/><path d="M8 18l7 7L28 10Q11 8 8 18" fill="#bcf49d"/><path d="M8 19l7 7L28 11" stroke="white" fill="none" stroke-width="3"/></svg><strong class=grow>Листок</strong><small id=status></small><button class=icon id=theme title="Сменить тему"></button></nav></header>
+<main>
+<div id=views><button id=tasksTab class=on>Задачи</button><button id=notesTab>Блокнот</button></div>
+<p id=msg role=alert></p>
+<div id=book hidden>
+<aside id=pages></aside>
+<article id=paper>
+<small id=noteKind></small><h2 id=noteHeading></h2>
+<textarea id=noteText aria-label="Текст заметки" placeholder="Запишите идею, ссылку или важную деталь…"></textarea>
+<footer><small class=grow id=noteStatus role=status></small><button id=resetNote hidden>Сбросить</button><button class=primary id=saveNote title="Ctrl + Enter">Сохранить</button></footer>
+</article></div>
+<div id=taskView><section><svg viewBox="0 0 480 210" preserveAspectRatio="xMaxYMax slice"><circle cx="350" cy="74" r="44" fill="#e1f6a4"/><path fill="#79bd83" d="M0 210Q100 88 240 129T480 45V210"/><path fill="#46986a" d="M50 210Q220 66 340 118T480 103V210"/><path fill="#22694e" d="M0 210Q240 200 480 77V210"/><defs><path id="pine" d="M0 0l-10 26h5l-11 20h8l-14 25h44L8 46h8L5 26h5Z"/></defs><g fill="#093b2d"><use href="#pine" transform="translate(437 53) scale(1.7)"/><use href="#pine" x="385" y="106"/><use href="#pine" x="315" y="128"/><path d="M110 210Q250 207 480 137V210"/></g><path stroke="#bce6ad" stroke-width="2" fill="none" d="M203 54q8 0 12 7q3-7 12-7m15-16q6 0 9 5q3-5 9-5"/></svg>
+<div><small id=date></small><h1>Мои задачи</h1><div class=metrics id=metrics></div></div></section>
+<div class=flex><div class=tabs id=tabs></div><span class=grow></span><button class=primary id=add>＋ Новая задача</button></div><div id=list></div></div></main>
+<dialog id=pageDialog>
+<form id=pageForm>
+<h2>Новая запись</h2>
+<label>Название<input id=pageName maxlength=120 required pattern=".*\S.*" autofocus placeholder="Например, идеи на выходные"></label>
+<div class=flex><span class=grow></span><button type=button id=cancelPage>Отмена</button><button class=primary id=createPage>Создать</button></div>
+</form>
+</dialog>
+<dialog id=modal><form id=editor><h2 id=heading></h2><label>Название<input id=title required maxlength=180 pattern=".*\S.*" autofocus></label><label>Срок выполнения<input type=datetime-local id=due></label><label>Таймер в минутах<input type=number min=1 max=525600 id=plan placeholder="Без ограничения"></label><small>После отсчёта таймер покажет перерасход и продолжит учитывать время.</small><div class=flex><button type=button class=late id=del>Удалить</button><span class=grow></span><button type=button onclick="modal.close()">Отмена</button><button class=primary>Сохранить</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+if(location.hash){localStorage.keyListok=location.hash.slice(1);history.replaceState(null,'','/')}
+function theme(){document.body.classList.toggle('dark',localStorage.theme==='dark');$('theme').textContent=localStorage.theme==='dark'?'☀':'☾'}
+theme();$('theme').onclick=()=>{localStorage.theme=localStorage.theme==='dark'?'light':'dark';theme()}
+let tasks=[],rev=-1,offset=0,filter=0,busy=false,seq=0,editing,parentId,editRev
+const now=()=>Date.now()+offset, children=id=>tasks.filter(t=>t.Parent===id), find=id=>tasks.find(t=>t.ID===id)
+const spent=t=>t.Spent+(t.Start?Math.max(0,now()-t.Start):0),late=t=>t.Due?Math.max(0,(t.Done||now())-t.Due):0
+const pad=n=>String(n).padStart(2,'0'), duration=n=>[Math.floor(n/3600000),Math.floor(n/60000)%60,Math.floor(n/1000)%60].map(pad).join(':')
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let notes=Object.create(null),pageID='',baseText='',saving=false
+const field=$('noteText')
+const dirty=()=>field.value!==baseText
+const currentText=()=>notes[pageID]??''
+function noteStatus(){
+ const deleted=pageID&&!titles[pageID]&&!find(pageID)
+ const changed=currentText()!==baseText
+ $('noteStatus').textContent=saving?'Сохранение…':deleted?'Задача удалена. Скопируйте текст перед выходом.':changed?'Запись изменена на другом устройстве':dirty()?'Есть несохранённые изменения':field.value?'Сохранено':'Пустая страница'
+ $('saveNote').disabled=saving||!!deleted||!dirty()||rev<0
+ $('resetNote').hidden=saving||!!deleted||(!dirty()&&!changed)
+}
+let titles=Object.create(null)
+const addPage=document.createElement('button')
+addPage.id='addPage'
+addPage.textContent='＋ Новая запись'
+addPage.onclick=()=>{
+ if(saving||busy||rev<0)return
+ $('pageName').value=''
+ $('pageDialog').showModal()
+}
+$('cancelPage').onclick=()=>$('pageDialog').close()
+$('pageForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(saving||busy)return
+ if(dirty()&&!confirm('Создать запись и перейти к ней без сохранения текущих правок?'))return
+ const id='page:'+Date.now()+'-'+crypto.getRandomValues(new Uint32Array(2)).join('-')
+ $('createPage').disabled=true
+ const ok=await sync(tasks,{PageID:id,NewTitle:$('pageName').value.trim()})
+ $('createPage').disabled=false
+ if(!ok)return
+ $('pageDialog').close()
+ field.value=baseText
+ openPage(id)
+}
+function updateBook(){
+ const t=find(pageID)
+ $('noteKind').textContent=!pageID||titles[pageID]?'Блокнот':!t?'Удалено':t.Parent?'Подзадача · '+find(t.Parent)?.Title:'Задача'
+ $('noteHeading').textContent=!pageID?'Общие записи':titles[pageID]||t?.Title||'Заметка'
+ const pages=$('pages')
+ pages.replaceChildren()
+ for(const item of [{ID:'',Title:'Общие записи'},...Object.keys(titles).sort().reverse().map(ID=>({ID,Title:titles[ID]})),...tasks.filter(x=>notes[x.ID]||x.ID===pageID)]){
+  const button=document.createElement('button')
+  if(item.ID===pageID)button.className='on'
+  if(item.ID&&!titles[item.ID]){
+   const label=document.createElement('small')
+   label.textContent=item.Parent?'Подзадача · '+find(item.Parent)?.Title:'Задача'
+   button.append(label)
+  }
+  button.append(item.Title)
+  button.onclick=()=>openPage(item.ID)
+  pages.append(button)
+  if(!item.ID)pages.append(addPage)
+ }
+ if(!dirty()&&!saving)field.value=baseText=currentText()
+ noteStatus()
+}
+function switchView(book){
+ $('book').hidden=!book
+ $('taskView').hidden=book
+ $('tasksTab').classList.toggle('on',!book)
+ $('notesTab').classList.toggle('on',book)
+}
+function openPage(id){
+ if(saving)return
+ if(id!==pageID){
+  if(dirty()&&!confirm('Перейти на другую страницу без сохранения изменений?'))return
+  pageID=id
+  field.value=baseText=currentText()
+ }
+ switchView(true)
+ updateBook()
+ field.focus()
+}
+$('notesTab').onclick=()=>openPage(pageID)
+$('tasksTab').onclick=()=>switchView(false)
+field.oninput=noteStatus
+$('resetNote').onclick=()=>{
+ if(confirm('Загрузить сохранённую версию и отменить правки?')){
+  field.value=baseText=currentText()
+  noteStatus()
+ }
+}
+$('saveNote').onclick=async()=>{
+ if(busy||saving)return
+ if(currentText()!==baseText&&!confirm('На другом устройстве изменили эту запись. Заменить её вашим текстом?'))return
+ const text=field.value
+ saving=field.readOnly=true
+ noteStatus()
+ if(await sync(tasks,titles[pageID]?{PageID:pageID,Text:text}:{TaskID:pageID,Text:text}))baseText=text
+ saving=field.readOnly=false
+ noteStatus()
+}
+field.onkeydown=e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter')$('saveNote').click()
+}
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}})
+async function sync(next,note){
+if(busy)return false
+const request=++seq
+if(next)busy=true
+try{
+let r=await fetch('/api',{method:next?'PUT':'GET',headers:{Authorization:'Bearer '+localStorage.keyListok},body:next?JSON.stringify({Rev:rev,Tasks:next,Note:note}):undefined,signal:AbortSignal.timeout(6000)})
+if(request!==seq)return false
+if(!r.ok)throw Error(r.status===409?'Список изменился. Повторите действие после обновления.':r.status===403?'Откройте полную ссылку из окна сервера.':'Ошибка сервера')
+let d=await r.json();if(request!==seq)return false
+offset=d.Now-Date.now();$('status').textContent='● Синхронизировано'
+if(next)$('msg').textContent=''
+if(rev!==d.Rev){tasks=d.Tasks||[];titles=Object.assign(Object.create(null),d.PageTitles);notes=Object.assign(Object.create(null),d.Notes);rev=d.Rev;render();updateBook()}
+return true
+}catch(e){if(request===seq){$('status').textContent='Нет связи';let m=e.message+(next?' Изменения не подтверждены.':'');$('msg').textContent=m;if(next)alert(m)}return false}finally{if(next)busy=false}
+}
+function edit(id='',parent=''){
+editing=id;parentId=parent;editRev=rev
+let t=find(id)
+$('heading').textContent=t?'Изменить задачу':parent?'Новая подзадача':'Новая задача'
+$('title').value=t?.Title||'';$('plan').value=t?.Plan/60000||''
+$('due').value=t?.Due?new Date(t.Due-new Date(t.Due).getTimezoneOffset()*60000).toISOString().slice(0,16):''
+$('del').hidden=!id;$('modal').showModal()
+}
+$('add').onclick=()=>edit()
+$('editor').onsubmit=async e=>{
+e.preventDefault()
+if(editRev!==rev)return alert('Список обновился. Откройте форму заново.')
+let a=structuredCloneTasks(),t=a.find(x=>x.ID===editing)
+if(!t){t={ID:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),Parent:parentId,Spent:0,Start:0,Done:0};a.push(t)}
+Object.assign(t,{Title:$('title').value.trim(),Due:Date.parse($('due').value)||0,Plan:Number($('plan').value)*60000})
+if(await sync(a))$('modal').close()
+}
+const structuredCloneTasks=()=>tasks.map(x=>({...x}))
+async function removeTask(id){
+ const t=find(id)
+ const kind=t.Parent?'подзадачу':'задачу'
+ const extra=children(id).length?' вместе со всеми подзадачами':''
+ if(!confirm('Удалить '+kind+' «'+t.Title+'»'+extra+'? Заметки и статистика также будут удалены.'))return false
+ return sync(tasks.filter(item=>item.ID!==id&&item.Parent!==id))
+}
+$('del').onclick=async()=>{
+ if(editRev!==rev)return alert('Откройте форму заново.')
+ if(await removeTask(editing))$('modal').close()
+}
+function closeMenus(except){
+ document.querySelectorAll('.actions[open]').forEach(menu=>{
+  if(menu!==except)menu.open=false
+ })
+}
+document.addEventListener('click',e=>{
+ const menu=e.target.closest('.actions')
+ closeMenus(menu)
+ if(menu&&e.target.closest('summary')){
+  const bounds=menu.getBoundingClientRect()
+  menu.classList.toggle('up',bounds.bottom+145>innerHeight&&bounds.top>145)
+ }
+})
+document.addEventListener('keydown',e=>{
+ const menu=document.querySelector('.actions[open]')
+ if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+})
+function action(op,id){
+let t=find(id)
+if(op==='edit')return edit(id)
+if(op==='add')return edit('',id)
+let a=structuredCloneTasks(),x=a.find(y=>y.ID===id),time=now()
+function stop(y){y.Spent=spent(y);y.Start=0}
+if(op==='play'){a.forEach(stop);if(!t.Start)x.Start=time}
+else{
+if(!x.Done&&children(id).some(y=>!y.Done))return alert('Сначала завершите подзадачи.')
+stop(x);x.Done=x.Done?0:time
+if(!x.Done&&x.Parent)a.find(y=>y.ID===x.Parent).Done=0
+}
+sync(a)
+}
+function row(t){
+let i=tasks.indexOf(t)
+return '<div class="row '+(t.Parent?'child':'')+'" data-i="'+i+'"><details class=actions><summary aria-label="Действия" title="Действия">⋯</summary><div><button data-op=note>Блокнот</button><button data-op=edit>Редактировать</button><button class=late data-op=delete>Удалить</button></div></details><button class=check title="Изменить статус" data-op=done>'+(t.Done?'✓':'')+'</button><div class=grow><button class="title '+(t.Done?'done':'')+'" data-op=edit>'+escapeText(t.Title)+'</button>'+(notes[t.ID]?'<button class=preview data-op=note>✎ '+escapeText(notes[t.ID].slice(0,120))+'</button>':'')+'<small class=meta id=m'+i+'></small></div><b class=clock id=c'+i+'></b>'+(t.Done?'':'<button class=icon data-op=play title="'+(t.Start?'Пауза':'Старт')+'">'+(t.Start?'Ⅱ':'▶')+'</button>')+'</div>'
+}
+$('list').onclick=e=>{
+ const b=e.target.closest('[data-op]')
+ if(!b)return
+ const id=tasks[b.closest('[data-i]').dataset.i].ID
+ closeMenus()
+ if(b.dataset.op==='note')return openPage(id)
+ if(b.dataset.op==='delete')return removeTask(id)
+ action(b.dataset.op,id)
+}
+function render(){
+$('tabs').innerHTML=['Все','Активные','Готовые','Просрочены'].map((s,i)=>'<button class="'+(filter===i?'on':'')+'">'+s+'</button>').join('')
+let show=t=>[true,!t.Done,!!t.Done,!t.Done&&late(t)>0][filter]
+$('list').innerHTML=children('').filter(t=>show(t)||children(t.ID).some(show)).map(t=>{
+let c=children(t.ID)
+return '<article data-i="'+tasks.indexOf(t)+'">'+row(t)+c.filter(show).map(row).join('')+'<footer>'+(t.Done?'':'<button data-op=add>＋ Подзадача</button>')+'<span class=grow></span><small id=s'+tasks.indexOf(t)+'></small></footer></article>'
+}).join('')||'<article class=empty><h2>'+(tasks.length?'Здесь пока пусто':'С чего начнём?')+'</h2><p class=mut>'+(tasks.length?'В этой категории нет задач':'Добавьте первую задачу и нажмите ▶ для учёта времени.')+'</p></article>'
+tick()
+}
+$('tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=[...$('tabs').children].indexOf(e.target);render()}}
+function tick(){
+$('date').textContent=new Date(now()).toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'})
+let roots=children('')
+$('metrics').innerHTML=['Готово','Затрачено','Просрочено'].map((s,i)=>'<div><small>'+s+'</small><b>'+[roots.filter(t=>t.Done).length+' / '+roots.length,duration(tasks.reduce((n,t)=>n+spent(t),0)),tasks.filter(t=>!t.Done&&late(t)).length][i]+'</b></div>').join('')
+tasks.forEach((t,i)=>{
+if(!$('c'+i))return
+let v=spent(t),diff=t.Plan-v,c=children(t.ID)
+$('c'+i).innerHTML=duration(v)+(t.Plan?'<small class="'+(diff<0?'late':'')+'">'+(diff<0?'Сверх ':t.Done?'Запас ':'Осталось ')+duration(Math.abs(diff))+'</small>':'')
+$('m'+i).innerHTML=(t.Due?'До '+new Date(t.Due).toLocaleString('ru',{dateStyle:'short',timeStyle:'short'}):'')+(late(t)?' · <span class=late>Просрочка '+duration(late(t))+'</span>':'')
+if($('s'+i))$('s'+i).textContent=c.length?'Подзадачи '+c.filter(y=>y.Done).length+'/'+c.length+' · Всего '+duration(c.reduce((n,y)=>n+spent(y),v)):''
+})
+}
+sync();setInterval(()=>{if(!busy)sync();if(filter===3&&!document.querySelector('.actions[open]'))render()},2500);setInterval(tick,500)
+</script></html>
+
+
+

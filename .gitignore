@@ -1,0 +1,7 @@
+/.build/
+/data/
+/Listok.exe
+/Listok-Windows.zip
+/Listok-Desktop.exe
+/Listok-macOS.zip
+*.lnk
